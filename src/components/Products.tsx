@@ -57,7 +57,26 @@ const Products: React.FC = () => {
           A grandes males, grandes y naturales remedios. Explora nuestras soluciones para tu salud, basadas en la sabiduría ancestral de las plantas peruanas.
         </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-10">
+        {/* Mobile horizontal scroll */}
+        <div className="sm:hidden overflow-x-auto pb-4 pl-4 -mr-4">
+          <div className="flex space-x-4 pr-4 snap-x snap-mandatory">
+            {categories.map(({ title, icon: Icon }) => (
+              <div
+                key={title}
+                className="flex-shrink-0 w-40 h-28 snap-center bg-white rounded-2xl shadow-md flex flex-col items-center justify-center space-y-1"
+              >
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center text-white">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="text-[13px] text-center text-gray-700 px-2 leading-tight line-clamp-2">
+                  {title}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-10">
           {visibleCategories.map(({ title, icon: Icon }) => (
             <div
               key={title}
