@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Activity,
   Heart,
@@ -41,6 +41,8 @@ const categories = [
 ];
 
 const Products: React.FC = () => {
+  const [showAll, setShowAll] = useState(false);
+  const visibleCategories = showAll ? categories : categories.slice(0, 8);
   return (
     <section id="productos" className="py-24 bg-gradient-to-b from-white to-emerald-50/50 relative overflow-hidden">
       {/* Decorative blobs */}
@@ -55,8 +57,8 @@ const Products: React.FC = () => {
           A grandes males, grandes y naturales remedios. Explora nuestras soluciones para tu salud, basadas en la sabiduría ancestral de las plantas peruanas.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
-          {categories.map(({ title, icon: Icon }) => (
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-10">
+          {visibleCategories.map(({ title, icon: Icon }) => (
             <div
               key={title}
               className="group bg-white rounded-3xl shadow-xl p-8 flex items-start space-x-4 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300"
@@ -69,6 +71,11 @@ const Products: React.FC = () => {
               </h3>
             </div>
           ))}
+          {!showAll && (
+            <div className="col-span-2 sm:col-span-2 text-center mt-4">
+              <button onClick={() => setShowAll(true)} className="text-brand font-semibold underline">Ver más categorías...</button>
+            </div>
+          )}
         </div>
       </div>
     </section>
