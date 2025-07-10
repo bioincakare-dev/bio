@@ -28,11 +28,13 @@ const Preloader: React.FC = () => {
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-white z-[9999]">
-      <div className="relative flex items-center justify-center mb-6">
-        {/* Glow ring */}
-        <div className="absolute inset-0 rounded-full bg-emerald-400/40 blur-3xl animate-ping" />
+      <div className="relative w-64 h-64 flex items-center justify-center mb-10">
+        {/* Outer rotating ring */}
+        <div className="absolute inset-0 rounded-full border-4 border-brand/30 animate-spin-slow" />
+        {/* Inner counter-rotating ring */}
+        <div className="absolute inset-6 rounded-full border-t-4 border-brand-light animate-spin-reverse-slow" />
         {/* Logo */}
-        <img src={logoImg} alt="BioInka Logo" className="w-40 h-40 object-contain animate-spin-slow" />
+        <img src={logoImg} alt="BioInka Logo" className="w-48 h-48 object-contain" />
       </div>
       {/* Brand name omitted as focus is logo */}
 
