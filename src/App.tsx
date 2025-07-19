@@ -7,6 +7,7 @@ import Science from './components/Science';
 import Preloader from './components/Preloader';
 import About from './components/About';
 import Footer from './components/Footer';
+import WhatsAppFloat from './components/WhatsAppFloat';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <About />
       <Science />
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

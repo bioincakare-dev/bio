@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-center">
                 <Phone className="w-5 h-5 text-green-400 mr-3" />
-                <span className="text-gray-400">+51 999 888 777</span>
+                <span className="text-gray-400">+51 927 938 942</span>
               </div>
               <div className="flex items-center">
                 <Mail className="w-5 h-5 text-green-400 mr-3" />
