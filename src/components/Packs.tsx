@@ -1,57 +1,135 @@
 import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 
-interface PackCategory {
-  title: string;
-  items: string;
+// Import product images
+import abutaImg from './public/abuta.png';
+import chancaPiedra1Img from './public/chanca_piedra1.png';
+import chancaPiedraImg from './public/chanca_piedra.png';
+import hercampurriExtractoImg from './public/hercampurri_extracto.png';
+import hercampurriImg from './public/hercampurri.png';
+import huarnapoImg from './public/huarnapo.png';
+import huarnapoMachoImg from './public/huarnapo_mcho.png';
+import sangreExtractoImg from './public/sangre_extracto.png';
+import sangreGrado1Img from './public/sangre_grado1.png';
+import unaExtractoImg from './public/uña_.png';
+import representacionImg from './public/representacion.png';
+// Import frutas medicinales
+import macaImg from './public/maca.png';
+import aguajeImg from './public/aguaje.png';
+import guanabanaImg from './public/guanabana.png';
+import acaiBerryImg from './public/acai-berry.png';
+
+interface Product {
+  name: string;
+  type: string;
+  image: string;
+  description: string;
+  benefits: string[];
 }
 
-const categories: PackCategory[] = [
-  { title: 'Antioxidantes', items: 'Acai Berry, Algarrobo, Cacao, Cúrcuma, Té verde' },
-  { title: 'Antiinflamatorios', items: 'Uña de gato, Acai Berry, Cúrcuma' },
-  { title: 'Diuréticos - Aparato Urinario', items: 'Arándano, Caigua, Acai Berry, Ríñosan, Cola de caballo, Piña, Apio, Alcachofa' },
-  { title: 'Dolores Musculares', items: 'Uña de gato, Chuchuasi, Hercampuri' },
-  { title: 'Diabetes', items: 'Sacha inchi, Stevia, Yacón, Acai Berry, Canela, Pasuchaca' },
-  { title: 'Hipertensión', items: 'Maíz morado, Sacha Inchi, Hercampuri, Perejil' },
-  { title: 'Colesterol', items: 'Caigua, Maíz morado, Sacha Inchi, Yacón, Acai Berry, Té verde' },
-  { title: 'Energías Bajas', items: 'Cerebral, Coca, Maca negra, Maca, Acai Berry, Moringa, Noní' },
-  { title: 'Memoria', items: 'Camu camu, Cerebral, Ajonjolí negro, Maca negra, Quinua negra' },
-  { title: 'Anticancerígeno', items: 'Graviola, Sacha inchi, Noní, Uña de gato, Cúrcuma, Moringa, Té negro' },
-  { title: 'Alergias', items: 'Ortiga, Quemador de grasa, Adelgazante, Caigua, Acai Berry, Té verde, Hercampuri, Spirulina' },
-  { title: 'Artrosis, Artritis y Osteoporosis', items: 'Colágeno, Cartílago de tiburón, Ajonjolí, Camu camu, Maca roja' },
-  { title: 'Cálculos Renales', items: 'Chanca piedra' },
-  { title: 'Colon Irritable', items: 'Clavo de olor, Germen de trigo, Salvado de trigo, 3 en 1, 4 en 1, 5 en 1' },
-  { title: 'Próstata', items: 'Mashua, Mashua negra, Prostasan, Maca roja' },
-  { title: 'Infecciones Urinarias – Vaginales', items: 'Femenino, Uñasu' },
-  { title: 'Sobre Peso', items: 'Espirulina, Algas marinas' },
-  { title: 'Aparato Respiratorio', items: 'Bronquison, Toosh' },
-  { title: 'Hígado', items: 'Cañagua, Chancolagua, Cúrcuma, Hercampuri, Higasan, Chuchuasi' },
-  { title: 'Impotencia Sexual', items: 'Maca negra, Maca roja, Algarrobito, Chuchuasi' },
-  { title: 'Circulación', items: 'Ginko biloba, Hercampuri' },
-  { title: 'Menopausia', items: 'Aguaje, Soya' },
-  { title: 'Lactancia', items: 'Caquo, Quinua, Toosh' },
-  { title: 'Ansiedad e Insomnio', items: 'Relajante, Valeriana' },
-];
-
-const gradientPalette = [
-  'from-emerald-500 to-green-500',
-  'from-lime-500 to-green-500',
-  'from-teal-500 to-emerald-500',
-  'from-green-600 to-emerald-700',
-  'from-cyan-500 to-teal-500',
-];
-
-const imagePalette = [
-  'https://images.pexels.com/photos/32920521/pexels-photo-32920521.jpeg',
-  'https://images.pexels.com/photos/867349/pexels-photo-867349.jpeg',
-  'https://images.pexels.com/photos/6028540/pexels-photo-6028540.jpeg',
-  'https://images.pexels.com/photos/5900131/pexels-photo-5900131.jpeg',
-  'https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg',
-  'https://images.pexels.com/photos/5997712/pexels-photo-5997712.jpeg',
+const products: Product[] = [
+  {
+    name: 'Abuta',
+    type: 'Extracto Natural',
+    image: abutaImg,
+    description: 'Planta medicinal amazónica conocida por sus propiedades antiinflamatorias',
+    benefits: ['Antiinflamatorio natural', 'Salud femenina', 'Propiedades antioxidantes']
+  },
+  {
+    name: 'Chanca Piedra',
+    type: 'Extracto Atomizado',
+    image: chancaPiedra1Img,
+    description: 'Extracto atomizado de alta concentración para cálculos renales',
+    benefits: ['Elimina cálculos renales', 'Protege el hígado', 'Diurético natural']
+  },
+  {
+    name: 'Chanca Piedra',
+    type: 'Planta Natural',
+    image: chancaPiedraImg,
+    description: 'Planta tradicional peruana para la salud renal',
+    benefits: ['Salud renal', 'Propiedades diuréticas', 'Medicina tradicional']
+  },
+  {
+    name: 'Hercampuri',
+    type: 'Extracto Atomizado',
+    image: hercampurriExtractoImg,
+    description: 'Extracto concentrado para control de peso y colesterol',
+    benefits: ['Reduce colesterol', 'Control de peso', 'Desintoxicante']
+  },
+  {
+    name: 'Hercampuri',
+    type: 'Planta Natural',
+    image: hercampurriImg,
+    description: 'Planta andina tradicional para la salud metabólica',
+    benefits: ['Metabolismo saludable', 'Digestión', 'Purificador natural']
+  },
+  {
+    name: 'Huarnapo',
+    type: 'Extracto Atomizado',
+    image: huarnapoImg,
+    description: 'Extracto concentrado para vitalidad y energía',
+    benefits: ['Aumenta energía', 'Vitalidad masculina', 'Fortalece el organismo']
+  },
+  {
+    name: 'Huarnapo Macho',
+    type: 'Planta Natural',
+    image: huarnapoMachoImg,
+    description: 'Planta amazónica tradicional para la vitalidad',
+    benefits: ['Energía natural', 'Salud masculina', 'Adaptógeno natural']
+  },
+  {
+    name: 'Sangre de Grado',
+    type: 'Extracto Atomizado',
+    image: sangreExtractoImg,
+    description: 'Extracto concentrado con propiedades cicatrizantes',
+    benefits: ['Cicatrización rápida', 'Antiinflamatorio', 'Protector gástrico']
+  },
+  {
+    name: 'Sangre de Grado',
+    type: 'Planta Natural',
+    image: sangreGrado1Img,
+    description: 'Resina natural amazónica con múltiples beneficios',
+    benefits: ['Medicina tradicional', 'Propiedades curativas', 'Antioxidante natural']
+  },
+  {
+    name: 'Uña de Gato',
+    type: 'Extracto Atomizado',
+    image: unaExtractoImg,
+    description: 'Extracto concentrado del poderoso inmunomodulador amazónico',
+    benefits: ['Fortalece inmunidad', 'Antiinflamatorio', 'Antioxidante potente']
+  },
+  {
+    name: 'Maca',
+    type: 'Superalimento Andino',
+    image: macaImg,
+    description: 'Raíz andina conocida como el "ginseng peruano" por sus propiedades energizantes',
+    benefits: ['Aumenta energía', 'Mejora fertilidad', 'Equilibrio hormonal', 'Resistencia física']
+  },
+  {
+    name: 'Aguaje',
+    type: 'Fruta Amazónica',
+    image: aguajeImg,
+    description: 'Fruta amazónica rica en fitoestrógenos, ideal para la salud femenina',
+    benefits: ['Salud hormonal femenina', 'Rico en vitamina A', 'Antioxidante natural', 'Belleza natural']
+  },
+  {
+    name: 'Guanábana',
+    type: 'Fruta Medicinal',
+    image: guanabanaImg,
+    description: 'Fruta tropical con potentes propiedades antioxidantes y anticancerígenas',
+    benefits: ['Propiedades anticancerígenas', 'Fortalece inmunidad', 'Antioxidante potente', 'Digestivo natural']
+  },
+  {
+    name: 'Açaí Berry',
+    type: 'Superfruit Amazónico',
+    image: acaiBerryImg,
+    description: 'Pequeña baya amazónica considerada uno de los antioxidantes más potentes del mundo',
+    benefits: ['Antioxidante supremo', 'Energía natural', 'Salud cardiovascular', 'Anti-envejecimiento']
+  }
 ];
 
 const Packs: React.FC = () => {
-  const [selected, setSelected] = useState<PackCategory | null>(null);
+  const [selected, setSelected] = useState<Product | null>(null);
 
   const closeModal = () => setSelected(null);
 
@@ -70,48 +148,162 @@ const Packs: React.FC = () => {
         </p>
 
         <div className="overflow-x-auto pb-6">
-          <div className="flex space-x-8 snap-x snap-mandatory px-1">
-            {categories.map((cat, idx) => (
+          <div className="flex space-x-6 snap-x snap-mandatory px-1">
+            {products.map((product, idx) => (
               <div
-                key={cat.title}
-                onClick={() => setSelected(cat)}
-                className="group w-72 flex-shrink-0 snap-center rounded-3xl h-60 shadow-2xl overflow-hidden relative transform hover:scale-105 transition-transform duration-500 cursor-pointer"
-                style={{ backgroundImage: `url(${imagePalette[idx % imagePalette.length]})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                key={`${product.name}-${product.type}`}
+                onClick={() => setSelected(product)}
+                className="group w-80 flex-shrink-0 snap-center bg-white rounded-3xl shadow-xl overflow-hidden relative transform hover:scale-105 transition-all duration-500 cursor-pointer hover:shadow-2xl"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-700/80 to-green-700/60 group-hover:from-emerald-600/50 group-hover:to-green-600/40 transition-colors duration-500" />
-
-                <div className="relative z-10 p-5 h-full flex flex-col justify-between">
-                  <div className="flex items-center">
-                    <div className="w-9 h-9 flex items-center justify-center rounded-2xl bg-white/25 text-white backdrop-blur-sm mr-3 shadow">
-                      <Sparkles className="w-5 h-5" />
+                <div className="h-64 overflow-hidden bg-gray-50 flex items-center justify-center">
+                  <img 
+                    src={product.image} 
+                    alt={`${product.name} - ${product.type}`}
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 p-4"
+                  />
+                </div>
+                
+                <div className="p-6">
+                  <div className="flex items-center mb-3">
+                    <div className="w-8 h-8 flex items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 mr-3">
+                      <Sparkles className="w-4 h-4" />
                     </div>
-                    <h3 className="text-lg font-semibold text-white drop-shadow-md">
-                      {cat.title}
-                    </h3>
+                    <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+                      {product.type}
+                    </span>
                   </div>
-
-                  <p className="text-xs text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-500 line-clamp-2">
-                    {cat.items}
+                  
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">
+                    {product.name}
+                  </h3>
+                  
+                  <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                    {product.description}
                   </p>
+                  
+                  <div className="flex flex-wrap gap-1">
+                    {product.benefits.slice(0, 2).map((benefit, i) => (
+                      <span key={i} className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                        {benefit}
+                      </span>
+                    ))}
+                    {product.benefits.length > 2 && (
+                      <span className="text-xs text-gray-500">+{product.benefits.length - 2} más</span>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
+        {/* Sección de Explicación de Plantas */}
+        <div className="mt-24 bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className="flex flex-col lg:flex-row">
+            <div className="lg:w-1/2">
+              <img 
+                src={representacionImg} 
+                alt="Representación de plantas medicinales peruanas"
+                className="w-full h-full object-cover min-h-[400px]"
+              />
+            </div>
+            
+            <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 mr-4">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <h3 className="text-3xl font-bold text-gray-800">
+                  Plantas Medicinales del Perú
+                </h3>
+              </div>
+              
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                Nuestros productos provienen de la rica biodiversidad amazónica y andina del Perú, 
+                donde cada planta ha sido utilizada durante siglos por las comunidades ancestrales 
+                para el cuidado de la salud.
+              </p>
+              
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-gray-800 mb-1">Extractos Atomizados</h4>
+                    <p className="text-gray-600 text-sm">Concentrados de alta potencia obtenidos mediante tecnología avanzada que preserva los principios activos.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-gray-800 mb-1">Plantas Naturales</h4>
+                    <p className="text-gray-600 text-sm">Productos en su forma tradicional, manteniendo la integridad de la planta completa.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-gray-800 mb-1">Medicina Ancestral</h4>
+                    <p className="text-gray-600 text-sm">Conocimiento milenario respaldado por investigación científica moderna.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-8 p-4 bg-emerald-50 rounded-2xl">
+                <p className="text-emerald-800 text-sm font-medium">
+                  💡 <strong>¿Sabías que?</strong> El Perú alberga más del 60% de la Amazonía y cuenta con 
+                  más de 3,000 especies de plantas medicinales documentadas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Modal */}
         {selected && (
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[100] p-4" onClick={closeModal}>
-            <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
-              <button className="absolute top-4 right-4 text-gray-500 hover:text-gray-800" onClick={closeModal}>✕</button>
-              <h3 className="text-2xl font-bold mb-4 text-emerald-700 flex items-center">
-                <Sparkles className="w-6 h-6 mr-2" /> {selected.title}
-              </h3>
-              <ul className="list-disc list-inside space-y-1 text-gray-700 max-h-80 overflow-y-auto pr-2">
-                {selected.items.split(',').map((it) => (
-                  <li key={it}>{it.trim()}</li>
-                ))}
-              </ul>
+            <div className="bg-white rounded-3xl max-w-2xl w-full p-8 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
+              <button className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl" onClick={closeModal}>✕</button>
+              
+              <div className="flex flex-col md:flex-row gap-6">
+                <div className="md:w-1/2">
+                  <img 
+                    src={selected.image} 
+                    alt={`${selected.name} - ${selected.type}`}
+                    className="w-full h-64 object-cover rounded-2xl"
+                  />
+                </div>
+                
+                <div className="md:w-1/2">
+                  <div className="flex items-center mb-4">
+                    <Sparkles className="w-6 h-6 mr-2 text-emerald-600" />
+                    <span className="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
+                      {selected.type}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-3xl font-bold mb-4 text-gray-800">
+                    {selected.name}
+                  </h3>
+                  
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    {selected.description}
+                  </p>
+                  
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-800 mb-3">Beneficios:</h4>
+                    <ul className="space-y-2">
+                      {selected.benefits.map((benefit, i) => (
+                        <li key={i} className="flex items-center text-gray-700">
+                          <div className="w-2 h-2 bg-emerald-500 rounded-full mr-3"></div>
+                          {benefit}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
