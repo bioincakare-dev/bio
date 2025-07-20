@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Header: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,11 +16,12 @@ const Header: React.FC = () => {
   }, []);
 
   const links = [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'Nosotros', href: '#nosotros' },
-    { label: 'Productos', href: '#productos' },
-    { label: 'Packs', href: '#packs' },
-    { label: 'Contacto', href: '#contacto' }
+    { label: 'Inicio', href: '/', type: 'route' },
+    { label: 'Dolencias', href: '/dolencias', type: 'route' },
+    { label: 'Nosotros', href: '#nosotros', type: 'anchor' },
+    { label: 'Productos', href: '#productos', type: 'anchor' },
+    { label: 'Packs', href: '#packs', type: 'anchor' },
+    { label: 'Contacto', href: '#contacto', type: 'anchor' }
   ];
 
   return (
@@ -27,28 +30,33 @@ const Header: React.FC = () => {
         scrolled ? 'bg-white/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        {/* Brand (text) */}
-        <a href="#inicio" className={`hidden md:inline-block text-3xl font-extrabold tracking-tight ${scrolled ? 'bg-gradient-to-r from-emerald-600 to-green-700 text-transparent bg-clip-text' : 'text-white'}`}>
-          BioInkaCare
-        </a>
-
+      <div className="container mx-auto relative flex items-center justify-center px-4 py-3">
         {/* Desktop Nav */}
         <nav className="hidden md:flex space-x-8">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`relative font-semibold text-sm lg:text-base tracking-wide uppercase ${scrolled ? 'text-gray-700 hover:text-emerald-600' : 'text-white hover:text-emerald-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]'} transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-500 hover:after:w-full after:transition-all`}
-            >
-              {link.label}
-            </a>
+            link.type === 'route' ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`relative font-semibold text-sm lg:text-base tracking-wide uppercase ${scrolled ? 'text-gray-700 hover:text-emerald-600' : 'text-white hover:text-emerald-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]'} transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-500 hover:after:w-full after:transition-all ${location.pathname === link.href ? 'text-emerald-600' : ''}`}
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative font-semibold text-sm lg:text-base tracking-wide uppercase ${scrolled ? 'text-gray-700 hover:text-emerald-600' : 'text-white hover:text-emerald-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]'} transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-500 hover:after:w-full after:transition-all`}
+              >
+                {link.label}
+              </a>
+            )
           ))}
         </nav>
 
         {/* Mobile button */}
         <button
-          className="md:hidden p-2 rounded text-green-600 hover:bg-green-50"
+          className="md:hidden absolute right-4 p-2 rounded text-green-600 hover:bg-green-50"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -60,14 +68,25 @@ const Header: React.FC = () => {
       {open && (
         <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="block px-6 py-4 text-gray-700 hover:bg-green-50 hover:text-green-600"
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
+            link.type === 'route' ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`block px-6 py-4 text-gray-700 hover:bg-green-50 hover:text-green-600 ${location.pathname === link.href ? 'bg-emerald-50 text-emerald-600 font-semibold' : ''}`}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="block px-6 py-4 text-gray-700 hover:bg-green-50 hover:text-green-600"
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            )
           ))}
         </div>
       )}

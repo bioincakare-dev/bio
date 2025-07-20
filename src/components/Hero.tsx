@@ -73,7 +73,7 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section id="inicio" className="relative h-screen min-h-[600px] overflow-hidden">
+    <section id="inicio" className="relative h-screen min-h-[600px] overflow-hidden pt-20">
       {/* Background Images */}
       {slides.map((slide, index) => (
         <div
