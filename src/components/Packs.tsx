@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 // Import product images
 import abutaImg from './public/abuta.png';
@@ -197,6 +198,24 @@ const Packs: React.FC = () => {
           </div>
         </div>
 
+        {/* Botón para ver información completa - AQUÍ ES DONDE VA */}
+        <div className="mt-16 text-center">
+          <div className="bg-gradient-to-r from-emerald-600 to-green-700 rounded-3xl p-8 text-white">
+            <h3 className="text-3xl font-bold mb-4">
+              ¿Quieres conocer todos nuestros productos por categorías de salud?
+            </h3>
+            <p className="text-lg mb-6 opacity-90">
+              Descubre nuestra guía completa con productos naturales organizados por dolencias y beneficios específicos
+            </p>
+            <Link 
+              to="/packs-detalle"
+              className="inline-block bg-white text-emerald-700 px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 shadow-lg"
+            >
+              Ver Guía Completa de Productos 🌿
+            </Link>
+          </div>
+        </div>
+
         {/* Sección de Explicación de Plantas */}
         <div className="mt-24 bg-white rounded-3xl shadow-2xl overflow-hidden">
           <div className="flex flex-col lg:flex-row">
@@ -312,4 +331,4 @@ const Packs: React.FC = () => {
   );
 };
 
-export default Packs; 
+export default Packs;

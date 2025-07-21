@@ -10,6 +10,8 @@ import About from './components/About';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import Dolencias from './components/Dolencias';
+import PacksDetalle from './components/PacksDetalle';
+import ScrollToTop from './components/ScrollToTop';
 
 // Home Page Component
 const HomePage = () => (
@@ -26,11 +28,13 @@ const HomePage = () => (
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="min-h-screen bg-white">
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/dolencias" element={<Dolencias />} />
+          <Route path="/packs-detalle" element={<PacksDetalle />} />
         </Routes>
         <Footer />
         <WhatsAppFloat />
