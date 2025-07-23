@@ -1,46 +1,18 @@
 'use client';
 import { useEffect } from 'react';
-
-/**
- * Lista final SIN el último (el que querías quitar).
- * Total: 20 (7 + 7 + 6).
- */
-const nombres = [
-  "ALTERACIONES NERVIOSAS",
-  "CIRCULACIÓN VENOSA",
-  "PROBLEMAS ARTICULARES",
-  "PROBLEMAS DIGESTIVOS",
-  "CÁLCULOS RENALES",
-  "TRÁNSITO INTESTINAL",
-  "ATENCIÓN DE HERIDAS",
-
-  "INFECCIÓN ESTOMACAL",
-  "CÓLICOS ESTOMACALES",
-  "MULTIVITAMÍNICO NATURAL",
-  "NIVELES DE AZÚCAR",
-  "COLESTEROL",
-  "RECONSTITUYENTE VIGORIZANTE",
-  "RESFRIADOS VÍAS RESPIRATORIAS",
-
-  "AFECCIONES DE PRÓSTATA",
-  "CIRCULACIÓN CORAZÓN COLESTEROL",
-  "ALERGIAS RESPIRATORIAS",
-  "HIGIENE OCULAR",
-  "CONTROL DE PESO",
-  "INFECCIONES URINARIAS"
-  // Eliminado: "DEPURACIÓN HEPÁTICA"
-];
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Dolencias() {
-
+  const { t } = useLanguage();
+  
   // Pre-carga imágenes
   useEffect(() => {
-    nombres.forEach((_, i) => {
+    t.dolencias.ailments.forEach((_, i) => {
       const n = String(i + 1).padStart(2, '0');
       const img = new Image();
       img.src = `https://bioauroraperu.com.pe/images/${n}.png`;
     });
-  }, []);
+  }, [t.dolencias.ailments]);
 
   return (
     <div className="min-h-screen bg-[#fef9dc] pt-20">
@@ -85,25 +57,25 @@ export default function Dolencias() {
 
       <div className="wrap">
         <div className="hdr">
-          <h1>A GRANDES MALES, GRANDES Y NATURALES REMEDIOS.</h1>
+          <h1>{t.dolencias.title}</h1>
           <p>
-            Todo tiene remedio, y si es un remedio natural, mejor. Aquí encuentras soluciones naturales para distintos problemas de salud.
+            {t.dolencias.subtitle}
           </p>
         </div>
 
         {/* 7 / 7 / 6 */}
         <div className="fila">
-          {nombres.slice(0, 7).map((nombre, i) => (
+          {t.dolencias.ailments.slice(0, 7).map((nombre, i) => (
             <Circulo key={i} nombre={nombre} index={i} />
           ))}
         </div>
         <div className="fila" style={{ marginTop: '1.15rem' }}>
-          {nombres.slice(7, 14).map((nombre, i) => (
+          {t.dolencias.ailments.slice(7, 14).map((nombre, i) => (
             <Circulo key={i + 7} nombre={nombre} index={i + 7} />
           ))}
         </div>
         <div className="fila" style={{ marginTop: '1.15rem' }}>
-          {nombres.slice(14).map((nombre, i) => (
+          {t.dolencias.ailments.slice(14).map((nombre, i) => (
             <Circulo key={i + 14} nombre={nombre} index={i + 14} />
           ))}
         </div>

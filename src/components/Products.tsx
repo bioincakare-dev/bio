@@ -15,34 +15,26 @@ import {
   Wind,
   Smile
 } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
-// Mapping of categories to icon components
-const categories = [
-  { title: 'Alteraciones Nerviosas', icon: Activity },
-  { title: 'Circulación Venosa', icon: Droplet },
-  { title: 'Problemas Articulares', icon: Bone },
-  { title: 'Problemas Digestivos', icon: Thermometer },
-  { title: 'Tránsito Intestinal', icon: Wind },
-  { title: 'Salud de la Vista', icon: Eye },
-  { title: 'Retención de Líquidos', icon: Droplet },
-  { title: 'Depuración Hepática', icon: Shield },
-  { title: 'Piel y Belleza', icon: Star },
-  { title: 'Sistema Inmunológico', icon: Shield },
-  { title: 'Multivitamínico / Memoria', icon: Brain },
-  { title: 'Niveles de Azúcar', icon: BarChart2 },
-  { title: 'Reconstituyente / Vigorizante', icon: Zap },
-  { title: 'Resfriados Respiratorios', icon: Cloud },
-  { title: 'Afecciones de Próstata', icon: Heart },
-  { title: 'Circulación Corazón / Colesterol', icon: Heart },
-  { title: 'Alergias Respiratorias', icon: Wind },
-  { title: 'Higiene Ocular', icon: Eye },
-  { title: 'Control de Peso', icon: Activity },
-  { title: 'Desarrollo Infantil', icon: Smile }
+// Mapping of icons to categories
+const categoryIcons = [
+  Activity, Droplet, Bone, Thermometer, Wind, Eye, Droplet, Shield,
+  Star, Shield, Brain, BarChart2, Zap, Cloud, Heart, Heart,
+  Wind, Eye, Activity, Smile
 ];
 
 const Products: React.FC = () => {
   const [showAll, setShowAll] = useState(false);
+  const { t } = useLanguage();
+  
+  const categories = t.products.categories.map((title, index) => ({
+    title,
+    icon: categoryIcons[index]
+  }));
+  
   const visibleCategories = showAll ? categories : categories.slice(0, 8);
+  
   return (
     <section id="productos" className="py-24 bg-gradient-to-b from-white to-emerald-50/50 relative overflow-hidden">
       {/* Decorative blobs */}
@@ -51,10 +43,10 @@ const Products: React.FC = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <h2 className="text-5xl font-extrabold text-center mb-6 bg-gradient-to-r from-emerald-600 to-green-700 text-transparent bg-clip-text drop-shadow-lg">
-          Productos Naturales
+          {t.products.title}
         </h2>
         <p className="text-center max-w-4xl mx-auto mb-16 text-gray-600 text-lg">
-          A grandes males, grandes y naturales remedios. Explora nuestras soluciones para tu salud, basadas en la sabiduría ancestral de las plantas peruanas.
+          {t.products.subtitle}
         </p>
 
         {/* Mobile horizontal scroll */}
@@ -92,7 +84,7 @@ const Products: React.FC = () => {
           ))}
           {!showAll && (
             <div className="col-span-2 sm:col-span-2 text-center mt-4">
-              <button onClick={() => setShowAll(true)} className="text-brand font-semibold underline">Ver más categorías...</button>
+              <button onClick={() => setShowAll(true)} className="text-brand font-semibold underline">{t.products.seeMore}</button>
             </div>
           )}
         </div>

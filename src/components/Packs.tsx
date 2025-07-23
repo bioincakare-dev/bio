@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Import product images
 import abutaImg from './public/abuta.png';
@@ -131,8 +132,18 @@ const products: Product[] = [
 
 const Packs: React.FC = () => {
   const [selected, setSelected] = useState<Product | null>(null);
+  const { t } = useLanguage();
 
   const closeModal = () => setSelected(null);
+  
+  // Usar las traducciones para los productos
+  const translatedProducts = t.packs.products.map((product, index) => ({
+    ...products[index],
+    name: product.name,
+    type: product.type,
+    description: product.description,
+    benefits: product.benefits
+  }));
 
   return (
     <section id="packs" className="py-24 bg-gradient-to-br from-emerald-50 via-green-50 to-white relative overflow-hidden">
@@ -142,15 +153,15 @@ const Packs: React.FC = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <h2 className="text-5xl font-extrabold text-center mb-6 bg-gradient-to-r from-green-700 to-emerald-600 text-transparent bg-clip-text drop-shadow-lg">
-          Packs Saludables
+          {t.packs.title}
         </h2>
         <p className="text-lg text-center max-w-3xl mx-auto mb-16 text-gray-600">
-          Descubre combinaciones pensadas para potenciar tu salud de manera integral.
+          {t.packs.subtitle}
         </p>
 
         <div className="overflow-x-auto pb-6">
           <div className="flex space-x-6 snap-x snap-mandatory px-1">
-            {products.map((product, idx) => (
+            {translatedProducts.map((product, idx) => (
               <div
                 key={`${product.name}-${product.type}`}
                 onClick={() => setSelected(product)}
@@ -189,7 +200,7 @@ const Packs: React.FC = () => {
                       </span>
                     ))}
                     {product.benefits.length > 2 && (
-                      <span className="text-xs text-gray-500">+{product.benefits.length - 2} más</span>
+                      <span className="text-xs text-gray-500">+{product.benefits.length - 2} {t.packs.moreText}</span>
                     )}
                   </div>
                 </div>
@@ -202,16 +213,16 @@ const Packs: React.FC = () => {
         <div className="mt-16 text-center">
           <div className="bg-gradient-to-r from-emerald-600 to-green-700 rounded-3xl p-8 text-white">
             <h3 className="text-3xl font-bold mb-4">
-              ¿Quieres conocer todos nuestros productos por categorías de salud?
+              {t.packs.callToAction.title}
             </h3>
             <p className="text-lg mb-6 opacity-90">
-              Descubre nuestra guía completa con productos naturales organizados por dolencias y beneficios específicos
+              {t.packs.callToAction.subtitle}
             </p>
             <Link 
               to="/packs-detalle"
               className="inline-block bg-white text-emerald-700 px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 shadow-lg"
             >
-              Ver Guía Completa de Productos 🌿
+              {t.packs.callToAction.button}
             </Link>
           </div>
         </div>
@@ -233,46 +244,29 @@ const Packs: React.FC = () => {
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <h3 className="text-3xl font-bold text-gray-800">
-                  Plantas Medicinales del Perú
+                  {t.packs.plantsSection.title}
                 </h3>
               </div>
               
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Nuestros productos provienen de la rica biodiversidad amazónica y andina del Perú, 
-                donde cada planta ha sido utilizada durante siglos por las comunidades ancestrales 
-                para el cuidado de la salud.
+                {t.packs.plantsSection.description}
               </p>
               
               <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-gray-800 mb-1">Extractos Atomizados</h4>
-                    <p className="text-gray-600 text-sm">Concentrados de alta potencia obtenidos mediante tecnología avanzada que preserva los principios activos.</p>
+                {t.packs.plantsSection.features.map((feature, index) => (
+                  <div key={index} className="flex items-start">
+                    <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
+                    <div>
+                      <h4 className="font-semibold text-gray-800 mb-1">{feature.title}</h4>
+                      <p className="text-gray-600 text-sm">{feature.description}</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-gray-800 mb-1">Plantas Naturales</h4>
-                    <p className="text-gray-600 text-sm">Productos en su forma tradicional, manteniendo la integridad de la planta completa.</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="w-3 h-3 bg-emerald-500 rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-gray-800 mb-1">Medicina Ancestral</h4>
-                    <p className="text-gray-600 text-sm">Conocimiento milenario respaldado por investigación científica moderna.</p>
-                  </div>
-                </div>
+                ))}
               </div>
               
               <div className="mt-8 p-4 bg-emerald-50 rounded-2xl">
                 <p className="text-emerald-800 text-sm font-medium">
-                  💡 <strong>¿Sabías que?</strong> El Perú alberga más del 60% de la Amazonía y cuenta con 
-                  más de 3,000 especies de plantas medicinales documentadas.
+                  {t.packs.plantsSection.funFact}
                 </p>
               </div>
             </div>
@@ -311,7 +305,7 @@ const Packs: React.FC = () => {
                   </p>
                   
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-800 mb-3">Beneficios:</h4>
+                    <h4 className="text-lg font-semibold text-gray-800 mb-3">{t.packs.benefitsLabel}</h4>
                     <ul className="space-y-2">
                       {selected.benefits.map((benefit, i) => (
                         <li key={i} className="flex items-center text-gray-700">

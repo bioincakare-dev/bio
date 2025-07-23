@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingCart, Truck, Leaf } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Import images
 import frutasImg from './public/frutas.png';
@@ -11,6 +12,7 @@ import antioxidante1Img from './public/antioxidante1.jpg';
 const Hero: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrollY, setScrollY] = useState(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -18,43 +20,16 @@ const Hero: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const slides = [
-    {
-      title: "BioInka Care",
-      subtitle: "Cuidado y Bienestar de Su Salud - Productos 100% Naturales",
-      image: frutasImg,
-      cta: "Descubre Nuestros Productos",
-      link: "#productos"
-    },
-    {
-      title: "Suplementos Naturales Premium",
-      subtitle: "De la naturaleza peruana para tu bienestar integral",
-      image: amazoniaImg,
-      cta: "Ver Packs Especiales",
-      link: "#packs"
-    },
-    {
-      title: "Antioxidantes Naturales",
-      subtitle: "Protege tu cuerpo con el poder de la naturaleza",
-      image: antioxidanteImg,
-      cta: "Conoce los Beneficios",
-      link: "#productos"
-    },
-    {
-      title: "Poder Antioxidante Premium",
-      subtitle: "Fórmulas concentradas para una vida más saludable",
-      image: antioxidante1Img,
-      cta: "Ver Productos",
-      link: "#productos"
-    },
-    {
-      title: "Entrega Rápida y Segura",
-      subtitle: "Recibe tus productos naturales donde estés",
-      image: cosechaImg,
-      cta: "Ver más",
-      link: "#nosotros"
-    }
-  ];
+  const slideImages = [frutasImg, amazoniaImg, antioxidanteImg, antioxidante1Img, cosechaImg];
+  const slideLinks = ["#productos", "#packs", "#productos", "#productos", "#nosotros"];
+
+  const slides = t.hero.slides.map((slide, index) => ({
+    title: slide.title,
+    subtitle: slide.subtitle,
+    image: slideImages[index],
+    cta: slide.cta,
+    link: slideLinks[index]
+  }));
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -153,11 +128,11 @@ const Hero: React.FC = () => {
         <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6">
           <div className="flex items-center space-x-2">
             <ShoppingCart className="w-5 h-5" />
-            <span className="font-semibold">Compra Online</span>
+            <span className="font-semibold">{t.hero.delivery.onlineShop}</span>
           </div>
           <div className="flex items-center space-x-2">
             <Truck className="w-5 h-5" />
-            <span className="font-semibold">Entrega Rápida</span>
+            <span className="font-semibold">{t.hero.delivery.fastDelivery}</span>
           </div>
         </div>
       </div>

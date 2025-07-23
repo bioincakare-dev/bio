@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import LanguageToggle from './LanguageToggle';
 
 const Header: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,12 +41,12 @@ const Header: React.FC = () => {
   };
 
   const links = [
-    { label: 'Inicio', href: '/', type: 'route' },
-    { label: 'Dolencias', href: '/dolencias', type: 'route' },
-    { label: 'Nosotros', href: '#nosotros', type: 'anchor' },
-    { label: 'Productos', href: '#productos', type: 'anchor' },
-    { label: 'Packs', href: '#packs', type: 'anchor' },
-    { label: 'Contacto', href: '#contacto', type: 'anchor' }
+    { label: t.nav.home, href: '/', type: 'route' },
+    { label: t.nav.ailments, href: '/dolencias', type: 'route' },
+    { label: t.nav.about, href: '#nosotros', type: 'anchor' },
+    { label: t.nav.products, href: '#productos', type: 'anchor' },
+    { label: t.nav.packs, href: '#packs', type: 'anchor' },
+    { label: t.nav.contact, href: '#contacto', type: 'anchor' }
   ];
 
   return (
@@ -76,6 +79,11 @@ const Header: React.FC = () => {
             )
           ))}
         </nav>
+
+        {/* Language Toggle - Desktop */}
+        <div className="hidden md:block absolute right-4">
+          <LanguageToggle />
+        </div>
 
         {/* Mobile button */}
         <button
@@ -114,6 +122,11 @@ const Header: React.FC = () => {
               </a>
             )
           ))}
+          
+          {/* Language Toggle - Mobile */}
+          <div className="px-6 py-4 border-t border-gray-100 flex justify-center">
+            <LanguageToggle />
+          </div>
         </div>
       )}
     </header>

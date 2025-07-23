@@ -1,41 +1,37 @@
 import React, { useState } from 'react';
 import { Target, Eye, Heart, Award, Leaf, Sparkles, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 import logoImg from './public/logo.jpeg';
 
 const About: React.FC = () => {
   const [activeValue, setActiveValue] = useState<number | null>(null);
+  const { t } = useLanguage();
 
-  const values = [
-    {
-      icon: <Target className="w-8 h-8 text-green-600" />, // using Target icon for excellence
-      title: "Excelencia",
-      description: "Poniendo a las personas en primer lugar para satisfacer sus demandas de bienestar.",
-      gradient: "from-green-50 to-emerald-100"
-    },
-    {
-      icon: <Award className="w-8 h-8 text-emerald-600" />,
-      title: "Innovación",
-      description: "Profundizamos en el conocimiento de las plantas para desarrollar nuevos productos.",
-      gradient: "from-emerald-50 to-green-100"
-    },
-    {
-      icon: <Leaf className="w-8 h-8 text-lime-600" />,
-      title: "Eficiencia",
-      description: "Garantizamos que nuestros productos naturales brinden resultados reales.",
-      gradient: "from-lime-50 to-green-100"
-    },
-    {
-      icon: <Heart className="w-8 h-8 text-green-700" />,
-      title: "Ética",
-      description: "Actuamos con transparencia y responsabilidad por un futuro más sostenible.",
-      gradient: "from-green-100 to-emerald-50"
-    }
+  const valueIcons = [
+    <Target className="w-8 h-8 text-green-600" />,
+    <Award className="w-8 h-8 text-emerald-600" />,
+    <Leaf className="w-8 h-8 text-lime-600" />,
+    <Heart className="w-8 h-8 text-green-700" />
   ];
 
+  const valueGradients = [
+    "from-green-50 to-emerald-100",
+    "from-emerald-50 to-green-100", 
+    "from-lime-50 to-green-100",
+    "from-green-100 to-emerald-50"
+  ];
+
+  const values = t.about.values.items.map((value, index) => ({
+    icon: valueIcons[index],
+    title: value.title,
+    description: value.description,
+    gradient: valueGradients[index]
+  }));
+
   const stats = [
-    { number: "10+", label: "Años de Experiencia", icon: <Target className="w-6 h-6" /> },
-    { number: "200+", label: "Productos Naturales", icon: <Leaf className="w-6 h-6" /> },
-    { number: "24/7", label: "Atención al Cliente", icon: <Heart className="w-6 h-6" /> }
+    { number: "10+", label: t.about.stats.experience, icon: <Target className="w-6 h-6" /> },
+    { number: "200+", label: t.about.stats.products, icon: <Leaf className="w-6 h-6" /> },
+    { number: "24/7", label: t.about.stats.support, icon: <Heart className="w-6 h-6" /> }
   ];
 
   return (
@@ -53,12 +49,12 @@ const About: React.FC = () => {
             <Sparkles className="w-8 h-8 text-white animate-pulse" />
           </div>
           <h2 className="text-5xl font-bold bg-gradient-to-r from-green-700 via-emerald-600 to-green-800 bg-clip-text text-transparent mb-6">
-            Sobre Nosotros
+            {t.about.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            una empresa netamente peruana con amplia experiencia en la producción y venta de suplementos de fuente natural a nivel nacional e internacional, brindando asesorías, formación y posibilidades para generar hábitos y estilos de vida saludables en nuestros consumidores, utilizando como vía principal el consumo de nuestros productos, siempre a un precio muy económico.
+            {t.about.description[0]}
             <br/><br/>
-            Consideramos que la prevención es un paso fundamental para mantener una vida saludable y por ello además de disponer de productos naturales específicos para tratar molestias, problemas de salud o patologías, contamos con un amplio catálogo de productos ecológicos y dietéticos destinados a la prevención de enfermedades o diversos tipos de molestias corporales o inmunológicas.
+            {t.about.description[1]}
           </p>
         </div>
         
@@ -88,10 +84,10 @@ const About: React.FC = () => {
                   <div className="p-3 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg mr-4">
                     <Target className="w-10 h-10 text-green-600" />
                   </div>
-                  <h3 className="text-3xl font-bold text-gray-800">Nuestra Misión</h3>
+                  <h3 className="text-3xl font-bold text-gray-800">{t.about.mission.title}</h3>
                 </div>
                 <p className="text-gray-700 leading-relaxed text-lg">
-                  Somos una empresa dedicada al bienestar de las personas, a través de la elaboración y distribución de productos naturales. Queremos establecer una estrecha relación con las personas, escuchar sus exigencias y preocupaciones, y aportar valor y excelencia en el sector de la medicina natural, con productos innovadores y eficientes que den respuestas a las demandas de nuestra sociedad.
+                  {t.about.mission.description}
                 </p>
               </div>
             </div>
@@ -103,10 +99,10 @@ const About: React.FC = () => {
                   <div className="p-3 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg mr-4">
                     <Eye className="w-10 h-10 text-emerald-600" />
                   </div>
-                  <h3 className="text-3xl font-bold text-gray-800">Nuestra Visión</h3>
+                  <h3 className="text-3xl font-bold text-gray-800">{t.about.vision.title}</h3>
                 </div>
                 <p className="text-gray-700 leading-relaxed text-lg">
-                  Ser un lugar donde innovación, calidad, servicio, eficiencia y competitividad sean la esencia del proyecto, creando alianzas con todos los actores de la cadena, traduciendo todo ello en productos y servicios que den soluciones a las demandas de la sociedad. Para que esos beneficios lleguen a un mayor número de personas, queremos posicionarnos como una marca de referencia en cada afección tratada, contando para ello con una red de ventas estable con presencia en todo el territorio nacional.
+                  {t.about.vision.description}
                 </p>
               </div>
             </div>
@@ -154,7 +150,7 @@ const About: React.FC = () => {
                 
                 {activeValue === index && (
                   <div className="mt-4 flex items-center justify-center text-green-600 animate-fade-in">
-                    <span className="font-semibold mr-2">Saber más</span>
+                    <span className="font-semibold mr-2">{t.about.learnMore}</span>
                     <ArrowRight className="w-4 h-4 animate-bounce" />
                   </div>
                 )}

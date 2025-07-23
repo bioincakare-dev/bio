@@ -1,48 +1,36 @@
 import React from 'react';
 import { Microscope, Award, CheckCircle, TrendingUp } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
-const studies = [
-  {
-    title: 'Poder Antioxidante de los Arándanos',
-    description: 'Estudios demuestran que los antioxidantes del arándano pueden reducir el estrés oxidativo en un 40%.',
-    source: 'Journal of Nutritional Science, 2023',
-    percentage: 40
-  },
-  {
-    title: 'Mejora de la Función Cognitiva',
-    description: 'Investigaciones revelan mejoras significativas en memoria y concentración.',
-    source: 'Neuroscience Research, 2023',
-    percentage: 35
-  },
-  {
-    title: 'Fortalecimiento del Sistema Inmune',
-    description: 'Los compuestos naturales incrementan la respuesta inmunitaria del organismo.',
-    source: 'Immunology Today, 2023',
-    percentage: 28
-  }
-];
-
-const certifications = [
-  { name: 'FDA Aprobado', img: 'https://media.istockphoto.com/id/1250459175/es/vector/sello-vectorial-aprobado-por-la-fda-de-la-administraci%C3%B3n-de-alimentos-y-medicamentos-de-ee-uu.jpg?s=612x612&w=0&k=20&c=yuAHb-9tM3GIqK27hfHIhBBEy-Mzq_yRhxHd4HFkc4k=' },
-  { name: 'Certificado Orgánico', img: 'https://adex-b2peru.s3.amazonaws.com/userfiles/product/photos/32_615343f06ac6b.png' },
-  { name: 'Laboratorio Certificado', img: 'https://static.vecteezy.com/system/resources/previews/022/050/036/non_2x/lab-certified-icon-style-vector.jpg' },
-  { name: 'ISO 9001', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYD6n6Tb-bSHtcKLa5a9Jl1VRl1UdDCcDpfA&s' }
+const certificationImages = [
+  'https://media.istockphoto.com/id/1250459175/es/vector/sello-vectorial-aprobado-por-la-fda-de-la-administraci%C3%B3n-de-alimentos-y-medicamentos-de-ee-uu.jpg?s=612x612&w=0&k=20&c=yuAHb-9tM3GIqK27hfHIhBBEy-Mzq_yRhxHd4HFkc4k=',
+  'https://adex-b2peru.s3.amazonaws.com/userfiles/product/photos/32_615343f06ac6b.png',
+  'https://static.vecteezy.com/system/resources/previews/022/050/036/non_2x/lab-certified-icon-style-vector.jpg',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYD6n6Tb-bSHtcKLa5a9Jl1VRl1UdDCcDpfA&s'
 ];
 
 const Science: React.FC = () => {
+  const { t } = useLanguage();
+  
+  const studies = t.science.studies.map((study, index) => ({
+    ...study,
+    percentage: [40, 35, 28][index]
+  }));
+  
+  const certifications = t.science.certifications.items.map((name, index) => ({
+    name,
+    img: certificationImages[index]
+  }));
   return (
     <section id="ciencia" className="py-24 bg-gradient-to-br from-emerald-50 to-green-50">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Respaldado por la
-            <span className="block bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
-              Ciencia
-            </span>
+            {t.science.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Cada producto está formulado basándose en investigaciones científicas rigurosas y estudios clínicos.
+            {t.science.subtitle}
           </p>
         </div>
 
@@ -78,9 +66,9 @@ const Science: React.FC = () => {
                 <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center animate-spin-slow">
                   <Microscope className="w-16 h-16" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Investigación Continua</h3>
+                <h3 className="text-2xl font-bold mb-4">{t.science.research.title}</h3>
                 <p className="text-emerald-100 leading-relaxed">
-                  Nuestro equipo de científicos trabaja constantemente para mejorar nuestras fórmulas y desarrollar nuevos productos basados en los últimos descubrimientos científicos.
+                  {t.science.research.description}
                 </p>
               </div>
             </div>
@@ -89,7 +77,7 @@ const Science: React.FC = () => {
 
         {/* Certifications */}
         <div className="bg-white rounded-2xl p-8 shadow-lg" data-aos="fade-up">
-          <h3 className="text-2xl font-bold text-gray-900 text-center mb-8">Certificaciones y Garantías</h3>
+          <h3 className="text-2xl font-bold text-gray-900 text-center mb-8">{t.science.certifications.title}</h3>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {certifications.map((cert, index) => (
               <div key={index} className="text-center group" data-aos="zoom-in" data-aos-delay={index * 100}>
