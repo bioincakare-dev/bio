@@ -24,7 +24,7 @@ const LanguageSelector: React.FC = () => {
               className="w-full h-full object-cover"
             />
           </div>
-          <span className="text-white text-sm font-medium opacity-80 group-hover:opacity-100">EN</span>
+          <span className="text-white text-sm font-medium opacity-80 group-hover:opacity-100"> EN</span>
         </button>
       ) : (
         <button
