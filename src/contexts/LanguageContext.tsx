@@ -763,7 +763,7 @@ const englishTranslations: Translations = {
                 name: 'Abuta',
                 type: 'Natural Extract',
                 description: 'Amazonian medicinal plant known for its anti-inflammatory properties',
-                benefits: ['Natural anti-inflammatory', 'Women\'s health', 'Antioxidant properties']
+                benefits: ['Natural anti-inflammatory', 'Women\'s health', 'Antioxidant properties ']
             },
             {
                 name: 'Chanca Piedra',
